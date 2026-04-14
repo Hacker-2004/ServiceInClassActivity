@@ -59,8 +59,10 @@ class MainActivity : AppCompatActivity() {
         return super.onCreateOptionsMenu(menu)
     }
 
-    override fun onOptionsItemSelected(item: MenuItem) = when(item.itemId){
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when(item.itemId){
             R.id.action_Start -> {
+                if(!isConnected) return true
                 if(!timerBinder.isRunning && !timerBinder.paused){
                     timerBinder.start(10)
                 } else if (timerBinder.isRunning){
@@ -70,12 +72,15 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 true}
+
             R.id.action_Stop -> {
 
                 if(isConnected) timerBinder.stop()
                 true}
+
             else -> false
         }
+    }
 
 
 
