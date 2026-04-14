@@ -6,6 +6,8 @@ import android.content.ServiceConnection
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.IBinder
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.Button
 
 class MainActivity : AppCompatActivity() {
@@ -50,6 +52,36 @@ class MainActivity : AppCompatActivity() {
 
 
     }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu, menu)
+
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem) = when(item.itemId){
+            R.id.action_Start -> {
+                if(!timerBinder.isRunning && !timerBinder.paused){
+                    timerBinder.start(10)
+                    findViewById<Button>(R.id.startButton).text = "Pause"
+                } else if (timerBinder.isRunning){
+                    timerBinder.pause()
+                    findViewById<Button>(R.id.startButton).text = "Un Pause"
+                } else if (timerBinder.paused){
+                    timerBinder.pause()
+                    findViewById<Button>(R.id.startButton).text = "pause"
+                }
+
+                true}
+            R.id.action_Stop -> {
+
+                if(isConnected) timerBinder.stop()
+                true}
+            else -> false
+        }
+
+
+
     override fun onDestroy(){
         unbindService(serviceConnection)
         super.onDestroy()
